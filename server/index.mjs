@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { EXPLORER_TX, openHost, readLedgerWithViewingKey, blockHash, tipHeight } from '../lib/chain.mjs';
 import { GameStore, createEngine } from '../lib/game.mjs';
 import { verifyGame } from '../lib/verify.mjs';
-import { b64u, cardCode, verifyCard, ROLES, MIN_PLAYERS, MAX_PLAYERS } from '../lib/protocol.mjs';
+import { b64u, buildDeal, cardCode, verifyCard, ROLES, MIN_PLAYERS, MAX_PLAYERS } from '../lib/protocol.mjs';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const PORT = Number(process.env.PORT ?? 8787);
@@ -96,6 +96,8 @@ function publicGame(g) {
     busy: engine.busy(g.id),
     // roles stay hidden until the host secret is revealed
     seats: g.seats.map((s) => ({ seat: s.seat, name: s.name, demoSeat: s.demoSeat, address: s.address ? `${s.address.slice(0, 14)}…${s.address.slice(-6)}` : null })),
+    // after REVEAL the secret is public, so the roles are too
+    revealedRoles: g.state === 'revealed' ? buildDeal(g.setup, store.secret(g.id), g.deal.beaconHash).roles : null,
     timeline,
   };
 }

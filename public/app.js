@@ -214,9 +214,9 @@ function renderGame(g) {
     <div class="seats">${g.seats.map((s) => `
       <div class="seat"><b>${s.seat + 1}. ${esc(s.name)}</b>
         <div class="muted small">${s.demoSeat != null ? t('demoWallet', s.demoSeat) : `${t('ownWallet')} <span class="mono">${esc(s.address)}</span>`}</div>
-        <div class="role" id="seatRole-${s.seat}">🂠</div></div>`).join('')}
+        <div class="role">${g.revealedRoles ? `${ROLE_EMOJI[g.revealedRoles[s.seat]]} ${t(g.revealedRoles[s.seat])}` : '🂠'}</div></div>`).join('')}
     </div>
-    <p class="muted small">${t('seatsHidden')}</p>
+    ${g.revealedRoles ? '' : `<p class="muted small">${t('seatsHidden')}</p>`}
     <h3>${t('events')}</h3>
     <ul class="timeline">${g.timeline.slice().reverse().map((e) => `
       <li><time>${new Date(e.at).toLocaleTimeString()}</time><span>${esc(e.text)} ${e.txid ? txLink(e.txid) : ''}</span></li>`).join('')}</ul>`;
