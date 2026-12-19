@@ -18,7 +18,7 @@ const T = {
     'audit.title': 'Audit a finished game', 'audit.help': "The auditor starts an empty wallet, imports only the ledger's public viewing key, scans the chain and recomputes the whole deal. It never uses the host's database.",
     'audit.game': 'Game ID', 'audit.key': 'Ledger viewing key', 'audit.cards': 'Card codes players received (optional, one per line)', 'audit.run': 'Verify',
     foot: 'Zcash testnet · shielded memos · MIT',
-    noGames: 'No games yet.', balance: 'Host balance', tip: 'Testnet block', synced: 'Wallet synced to', ledger: 'Public ledger',
+    noGames: 'No games yet.', spendable: 'spendable now', balance: 'Host balance', tip: 'Testnet block', synced: 'Wallet synced to', ledger: 'Public ledger',
     s1: '1 · Commit', s1d: 'Host secret is hashed and published before anyone knows the roles.',
     s2: '2 · Beacon', s2d: 'Next block hash = randomness nobody controlled.',
     s3: '3 · Deal', s3d: 'One transaction: card root to the ledger + an encrypted memo to each player.',
@@ -48,7 +48,7 @@ const T = {
     'audit.title': 'Аудит завершённой игры', 'audit.help': 'Аудитор создаёт пустой кошелёк, импортирует только публичный viewing key журнала, сканирует цепочку и заново пересчитывает раздачу. База ведущего не используется.',
     'audit.game': 'ID игры', 'audit.key': 'Viewing key журнала', 'audit.cards': 'Коды карт, полученные игроками (необязательно, по одному в строке)', 'audit.run': 'Проверить',
     foot: 'Zcash testnet · shielded memo · MIT',
-    noGames: 'Игр пока нет.', balance: 'Баланс ведущего', tip: 'Блок testnet', synced: 'Кошелёк синхронизирован до', ledger: 'Публичный журнал',
+    noGames: 'Игр пока нет.', spendable: 'доступно сейчас', balance: 'Баланс ведущего', tip: 'Блок testnet', synced: 'Кошелёк синхронизирован до', ledger: 'Публичный журнал',
     s1: '1 · Коммит', s1d: 'Хеш секрета ведущего публикуется до того, как кто-либо знает роли.',
     s2: '2 · Маяк', s2d: 'Хеш следующего блока — случайность, которую никто не контролировал.',
     s3: '3 · Раздача', s3d: 'Одна транзакция: корень карт в журнал + зашифрованное memo каждому игроку.',
@@ -113,7 +113,7 @@ function renderStatus() {
     <span><span class="dot"></span>Zcash testnet</span>
     <span>${t('tip')}: <b>${status.tip ?? '?'}</b></span>
     <span>${t('synced')}: <b>${status.sync?.height ?? '…'}</b></span>
-    <span>${t('balance')}: <b>${status.balance?.spendable ?? '?'} TAZ</b></span>
+    <span>${t('balance')}: <b>${status.balance?.total ?? '?'} TAZ</b>${status.balance && status.balance.spendable !== status.balance.total ? ` <span class="muted">(${status.balance.spendable} ${t('spendable')})</span>` : ''}</span>
     <span>${t('ledger')}: <b class="mono" title="${esc(status.ledgerAddress)}">${esc(short(status.ledgerAddress, 12, 6))}</b></span>`;
 }
 
@@ -235,7 +235,7 @@ async function loadInbox() {
   $('#inbox').innerHTML = '<p><span class="spinner"></span></p>';
   try {
     const box = await api(`/api/seats/${sel.value}/inbox`);
-    const cards = box.cards.slice().reverse();
+    const cards = box.cards.slice().sort((a, b) => (b.height ?? Infinity) - (a.height ?? Infinity));
     $('#inbox').innerHTML = `<p class="small muted mono">${esc(short(box.address, 14, 8))}</p>` + (cards.length ? cards.map((c) => `
       <div class="rolecard ${c.role}">
         <div class="cover"><span class="big">🂠</span><b>${t('tap')}</b><span class="small muted">${t('game')} ${c.gameId} · ${t('seat')} ${c.seat + 1}</span></div>
