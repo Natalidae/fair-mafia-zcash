@@ -1,0 +1,20 @@
+{
+  "name": "fair-mafia-zcash",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mafia party game where the host cannot cheat: roles are sealed and delivered privately with Zcash shielded memos, shuffled with a future block hash, and verifiable by anyone after the game.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.3.0"
+  },
+  "scripts": {
+    "postinstall": "node scripts/patch-sdk.mjs",
+    "test": "node --test test/*.test.mjs",
+    "start": "node server/index.mjs"
+  },
+  "dependencies": {
+    "@scure/bip39": "^2.4.0",
+    "@zcashlabs/zcash.js": "^2.0.1"
+  }
+}
