@@ -1,0 +1,1 @@
+# fair-mafia-zcash
