@@ -68,4 +68,4 @@ Recomputed deal:
 HONEST GAME: every check passed.
 ```
 
-Try a forged claim: change `civilian` to `sheriff` in the first card code. The `card-0` check then fails ("seat 1 (Aibek) received \"sheriff\", but the deal says \"civilian\"") and the exit code is 1.
+Try a forged claim: change `civilian` to `sheriff` in the first card code. The `card-0` check then fails with `seat 1 (Aibek) received "sheriff", but the deal says "civilian"`, and the exit code is 1.
