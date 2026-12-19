@@ -220,7 +220,7 @@ function renderGame(g) {
     <h3>${t('events')}</h3>
     <ul class="timeline">${g.timeline.slice().reverse().map((e) => `
       <li><time>${new Date(e.at).toLocaleTimeString()}</time><span>${esc(e.text)} ${e.txid ? txLink(e.txid) : ''}</span></li>`).join('')}</ul>`;
-  const rb = $('#revealBtn'); if (rb) rb.onclick = async () => { rb.disabled = true; try { await api(`/api/games/${g.id}/reveal`); } catch (e) { alert(e.message); } openGame(g.id); };
+  const rb = $('#revealBtn'); if (rb) rb.onclick = async () => { rb.disabled = true; try { await api(`/api/games/${g.id}/reveal`, {}); } catch (e) { alert(e.message); } openGame(g.id); };
   const ab = $('#auditThis'); if (ab) ab.onclick = () => { $('#auditGame').value = g.id; showTab('audit'); runAudit(); };
 }
 
