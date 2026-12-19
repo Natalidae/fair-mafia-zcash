@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fair Mafia · roles sealed on Zcash</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎩</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo">🎩</span>
+      <div>
+        <h1>Fair Mafia</h1>
+        <p class="tag" data-i18n="tagline">The host can't cheat. Roles are sealed on Zcash.</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="host" class="on" data-i18n="tab.host">Host</button>
+      <button role="tab" data-tab="phone" data-i18n="tab.phone">Player phone</button>
+      <button role="tab" data-tab="claim" data-i18n="tab.claim">Check a claim</button>
+      <button role="tab" data-tab="audit" data-i18n="tab.audit">Audit a game</button>
+    </nav>
+    <div class="lang">
+      <button data-lang="en">EN</button><button data-lang="ru">RU</button>
+    </div>
+  </header>
+
+  <div id="statusbar" class="statusbar"></div>
+
+  <main>
+    <!-- HOST -->
+    <section id="tab-host" class="tab on">
+      <div class="grid">
+        <form id="newgame" class="card">
+          <h2 data-i18n="host.new">New game</h2>
+          <p class="muted" data-i18n="host.newHelp">Add players. Leave the address empty to give a player one of the demo wallets on this machine.</p>
+          <div id="players"></div>
+          <div class="row">
+            <button type="button" id="addPlayer" class="ghost" data-i18n="host.add">+ Player</button>
+            <button type="button" id="fillDemo" class="ghost" data-i18n="host.demo">Fill 8 demo players</button>
+          </div>
+          <h3 data-i18n="host.roles">Roles</h3>
+          <div class="roles" id="roles"></div>
+          <p id="roleSum" class="muted"></p>
+          <button type="submit" class="primary" data-i18n="host.start">Seal roles on Zcash</button>
+          <p id="newgameErr" class="err"></p>
+        </form>
+
+        <div class="card">
+          <h2 data-i18n="host.games">Games</h2>
+          <div id="games" class="games"></div>
+        </div>
+      </div>
+
+      <div id="game" class="card hidden"></div>
+    </section>
+
+    <!-- PHONE -->
+    <section id="tab-phone" class="tab">
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="phone-top">
+            <label><span data-i18n="phone.wallet">Wallet</span>
+              <select id="seatSel"></select>
+            </label>
+          </div>
+          <p class="muted small" data-i18n="phone.help">This screen shows what a player's own Zcash wallet decrypts. Only this wallet can read its role memo.</p>
+          <div id="inbox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLAIM -->
+    <section id="tab-claim" class="tab">
+      <div class="card narrow">
+        <h2 data-i18n="claim.title">"I'm the sheriff!" — prove it</h2>
+        <p class="muted" data-i18n="claim.help">In Mafia anyone can lie about their role. Here a player can open only their own sealed card. The table checks it against the root that was published on Zcash before the game. Other roles stay secret.</p>
+        <textarea id="claimCode" rows="4" placeholder="TMF1CARD:..."></textarea>
+        <button id="claimBtn" class="primary" data-i18n="claim.check">Check card</button>
+        <div id="claimOut"></div>
+      </div>
+    </section>
+
+    <!-- AUDIT -->
+    <section id="tab-audit" class="tab">
+      <div class="card narrow">
+        <h2 data-i18n="audit.title">Audit a finished game</h2>
+        <p class="muted" data-i18n="audit.help">The auditor starts an empty wallet, imports only the ledger's public viewing key, scans the chain and recomputes the whole deal. It never uses the host's database.</p>
+        <label><span data-i18n="audit.game">Game ID</span><input id="auditGame" placeholder="e.g. k3x9q2m7ab"></label>
+        <label><span data-i18n="audit.key">Ledger viewing key</span><textarea id="auditKey" rows="3"></textarea></label>
+        <label><span data-i18n="audit.cards">Card codes players received (optional, one per line)</span><textarea id="auditCards" rows="3"></textarea></label>
+        <button id="auditBtn" class="primary" data-i18n="audit.run">Verify</button>
+        <div id="auditOut"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span data-i18n="foot">Zcash testnet · shielded memos · MIT</span>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
